@@ -1,5 +1,10 @@
-# Cloudflare Pages — redirecciones
+# Cloudflare Pages / Workers assets — redirecciones
 # https://developers.cloudflare.com/pages/configuration/redirects/
-
-# Dominio único: forzar apex (sin www). www -> apex, 301 permanente.
-https://www.cimaadministraciones.cl/*  https://cimaadministraciones.cl/:splat  301
+#
+# NOTA: en el pipeline de Workers-assets solo se permiten URLs RELATIVAS aquí.
+# La unificación de dominio (www -> apex, cross-host) NO va en este archivo:
+# se configura con una "Redirect Rule" en el panel de Cloudflare
+# (Rules -> Redirect Rules). Ver README / guía de despliegue.
+#
+# Ejemplo de redirección relativa válida (dejar comentado si no se usa):
+# /antigua-ruta  /nueva-ruta  301

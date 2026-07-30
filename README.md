@@ -52,8 +52,13 @@ Datos que se editan directamente en `index.html`:
 | Domicilio comercial | Arturo Prat 812, San Bernardo |
 | Representante legal | Álvaro Lorca M. |
 
-Si cambia el dominio, reemplazarlo también en `sitemap.xml`, `robots.txt` y
-`_redirects`.
+Si cambia el dominio, reemplazarlo también en `sitemap.xml` y `robots.txt`.
+
+> **Dominio único (www → apex):** no se configura en `_redirects` (el pipeline
+> de Cloudflare sólo acepta URLs relativas ahí). Se hace con una **Redirect
+> Rule** en el panel: Cloudflare → dominio → **Rules → Redirect Rules → Create**
+> → si `Hostname = www.cimaadministraciones.cl` entonces redirigir 301 a
+> `https://cimaadministraciones.cl/${...path}`.
 
 ## Desplegar en Cloudflare Pages
 

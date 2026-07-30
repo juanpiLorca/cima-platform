@@ -1,0 +1,10 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Configuración local de Claude (no compartir)
+.claude/settings.local.json
+
+# Directorio de trabajo interno (respaldos, referencias, scratch)
+.studio/

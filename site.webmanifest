@@ -1,0 +1,13 @@
+{
+  "name": "CIMA SpA — Administración de Edificios y Condominios",
+  "short_name": "CIMA SpA",
+  "description": "Administración de edificios y condominios en Algarrobo y el litoral central.",
+  "lang": "es-CL",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F2EFE7",
+  "theme_color": "#1C2321",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

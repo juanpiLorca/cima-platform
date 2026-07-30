@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CIMA">
+  <rect width="64" height="64" rx="10" fill="#1C2321"/>
+  <!-- edificios -->
+  <g fill="none" stroke="#C7A46E" stroke-width="2.4" stroke-linejoin="round">
+    <rect x="27" y="18" width="16" height="30"/>
+    <rect x="18" y="27" width="9" height="21"/>
+  </g>
+  <g fill="#C7A46E">
+    <rect x="30" y="22" width="10" height="1.8"/>
+    <rect x="30" y="26" width="10" height="1.8"/>
+    <rect x="30" y="30" width="10" height="1.8"/>
+    <rect x="30" y="34" width="10" height="1.8"/>
+    <rect x="30" y="38" width="10" height="1.8"/>
+  </g>
+  <rect x="16" y="48" width="32" height="2.4" fill="#C7A46E"/>
+</svg>

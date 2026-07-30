@@ -1,0 +1,5 @@
+# Cloudflare Pages — redirecciones
+# https://developers.cloudflare.com/pages/configuration/redirects/
+
+# Dominio único: forzar apex (sin www). www -> apex, 301 permanente.
+https://www.cimaadministraciones.cl/*  https://cimaadministraciones.cl/:splat  301

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!--
+  ============================================================
+  CIMA SpA — Administración de Edificios y Condominios
+  Litoral central · Base en Algarrobo · Borde costero
+  ============================================================
+  DATOS EDITABLES (ver docs/CONTENIDO.md para el inventario completo):
+    · WhatsApp / teléfono ... 56998268730  (formato wa.me: 56 + 9 + 8 dígitos)
+    · Correo ................ gerencia@cimaadministraciones.cl
+    · Dominio ............... https://cimaadministraciones.cl
+    · Domicilio comercial ... Arturo Prat 812, San Bernardo
+    · Representante legal ... Álvaro Lorca M.
+  Sitio estático, sin build ni dependencias salvo Google Fonts.
+  El logo vive en assets/img/logo-cima.png
+  ============================================================
+-->
+
+<title>CIMA SpA · Administración de edificios y condominios en Algarrobo y el litoral central</title>
+<meta name="description" content="Administración profesional de edificios y condominios en Algarrobo y el borde costero: El Quisco, El Tabo, Isla Negra, Cartagena, Las Cruces y Santo Domingo. Visita semanal en terreno, trato directo con el comité y cumplimiento de la Ley 21.442.">
+<link rel="canonical" href="https://cimaadministraciones.cl/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="CIMA SpA · Administración de edificios y condominios">
+<meta property="og:description" content="La administración de su comunidad, con nombre y apellido. Presencia semanal en el litoral central: de Algarrobo a Santo Domingo.">
+<meta property="og:url" content="https://cimaadministraciones.cl/">
+<meta property="og:locale" content="es_CL">
+<meta property="og:image" content="https://cimaadministraciones.cl/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1C2321">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#1C2321;
+    --paper:#F2EFE7;
+    --panel:#E8E3D6;
+    --brass:#8E6A3A;
+    --brass-deep:#5C4322;
+    --line:#CEC6B0;
+    --paper-70: rgba(242,239,231,.72);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Newsreader',Georgia,serif;
+    font-weight:500;
+    margin:0;
+    color:var(--ink);
+  }
+  p{margin:0;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',ui-monospace,monospace;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--brass-deep);
+    display:flex;
+    align-items:center;
+    gap:.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--brass);
+    display:inline-block;
+    flex-shrink:0;
+  }
+
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* Salto de contenido (accesibilidad) */
+  .skip{
+    position:absolute;left:-9999px;top:0;
+    background:var(--ink);color:var(--paper);
+    padding:10px 16px;border-radius:2px;z-index:100;
+    font-family:'IBM Plex Mono',monospace;font-size:.8rem;
+  }
+  .skip:focus{left:16px;top:16px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--paper-70);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 32px;
+    max-width:1120px;
+    margin:0 auto;
+    gap:16px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+  }
+  .brand img{height:38px;width:auto;}
+  nav{display:flex;gap:32px;}
+  nav a{
+    font-size:.88rem;
+    text-decoration:none;
+    color:var(--ink);
+    position:relative;
+    padding-bottom:2px;
+  }
+  nav a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-2px;
+    width:0; height:1px;
+    background:var(--brass);
+    transition:width .25s ease;
+  }
+  nav a:hover::after{width:100%;}
+
+  .nav-cta{
+    font-family:'IBM Plex Mono',ui-monospace,monospace;
+    font-size:.78rem;
+    border:1px solid var(--ink);
+    padding:8px 16px;
+    border-radius:2px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:background .2s ease,color .2s ease;
+  }
+  .nav-cta:hover{background:var(--ink);color:var(--paper);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:92px 0 76px;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:.35;
+    mask-image:linear-gradient(to bottom, black, transparent 85%);
+    -webkit-mask-image:linear-gradient(to bottom, black, transparent 85%);
+  }
+  .hero-inner{
+    position:relative;
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    gap:48px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem, 4.4vw, 3.6rem);
+    line-height:1.08;
+    margin:18px 0 24px;
+    max-width:15ch;
+  }
+  .hero p.lede{
+    font-size:1.05rem;
+    max-width:48ch;
+    color:#3A423E;
+    margin-bottom:30px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono',ui-monospace,monospace;
+    font-size:.82rem;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:2px;
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    letter-spacing:.02em;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .btn svg{width:16px;height:16px;flex-shrink:0;}
+  .btn-solid{background:var(--ink);color:var(--paper);}
+  .btn-solid:hover{background:var(--brass-deep);}
+  .btn-outline{border:1px solid var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:var(--paper);}
+  .hero-note{
+    margin-top:18px;font-size:.82rem;color:#5C6460;
+    font-family:'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.02em;
+  }
+
+  /* Hero logo */
+  .hero-logo{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-logo img{
+    width:100%;
+    max-width:520px;
+    height:auto;
+  }
+  .hero-logo-tagline{
+    margin-top:8px;
+    font-family:'IBM Plex Mono',ui-monospace,monospace;
+    font-size:.8rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#3A423E;
+    text-align:center;
+  }
+
+  /* ---------- Zona de servicio ---------- */
+  .zona{
+    background:var(--ink);
+    color:var(--paper);
+    padding:22px 0;
+  }
+  .zona-inner{
+    display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+    justify-content:space-between;
+  }
+  .zona .k{
+    font-family:'IBM Plex Mono',ui-monospace,monospace;
+    font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+    color:#C7A46E;white-space:nowrap;
+  }
+  .zona ul{
+    display:flex;flex-wrap:wrap;gap:8px 10px;
+    list-style:none;margin:0;padding:0;
+  }
+  .zona li{
+    font-family:'IBM Plex Mono',ui-monospace,monospace;
+    font-size:.78rem;color:var(--paper);
+    border:1px solid #3B443F;border-radius:2px;
+    padding:5px 11px;
+  }
+
+  /* ---------- Section shell ---------- */
+  section{padding:84px 0;}
+  .section-head{
+    display:grid;
+    grid-template-columns:.9fr 1.4fr;
+    gap:40px;
+    margin-bottom:48px;
+    align-items:start;
+  }
+  .section-head h2{font-size:clamp(1.7rem, 2.6vw, 2.3rem);line-height:1.18;}
+  .section-head .desc{color:#3A423E;max-width:52ch;padding-top:6px;}
+
+  .panel{background:var(--panel);}
+
+  /* ---------- Plan de trabajo ---------- */
+  .plan-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap:56px;
+  }
+  .plan-item{
+    display:flex;
+    gap:20px;
+    padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .plan-num{
+    font-family:'IBM Plex Mono',ui-monospace,monospace;
+    font-size:.8rem;
+    color:var(--brass);
+    padding-top:3px;
+    flex-shrink:0;
+  }
+  .plan-item h3{
+    font-size:1.05rem;
+    font-weight:500;
+    margin-bottom:6px;
+  }
+  .plan-item p{font-size:.88rem;color:#3A423E;margin:0;}
+
+  /* ---------- Callout (honorarios) ---------- */
+  .callout{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:30px;
+    align-self:start;
+  }
+  .callout-label{
+    font-family:'IBM Plex Mono',ui-monospace,monospace;
+    font-size:.72rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--brass-deep);
+    display:block;
+    margin-bottom:14px;
+  }
+  .callout p{
+    font-family:'Newsreader',Georgia,serif;
+    font-size:1.15rem;
+    line-height:1.42;
+    color:var(--ink);
+    margin:0;
+  }
+
+  /* ---------- Enfoque ---------- */
+  .enfoque-grid{
+    display:grid;
+    grid-template-columns:1.3fr .9fr;
+    gap:64px;
+  }
+  .enfoque-grid p{color:#3A423E;margin:0 0 18px;}
+  .enfoque-grid p:last-child{margin-bottom:0;}
+
+  .facts{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .fact{
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .fact .label{
+    font-family:'Newsreader',Georgia,serif;
+    font-size:1.3rem;
+    color:var(--brass-deep);
+    display:block;
+    margin-bottom:4px;
+  }
+  .fact .desc-small{font-size:.88rem;color:#3A423E;}
+
+  /* ---------- Contacto / Footer ---------- */
+  footer{
+    background:var(--ink);
+    color:var(--paper);
+    padding:72px 0 32px;
+  }
+  footer .eyebrow{color:#C7A46E;}
+  footer .eyebrow::before{background:#C7A46E;}
+  footer h2{color:var(--paper);}
+  footer .section-head .desc{color:#C7C2B4;}
+
+  .contact-cta{margin:0 0 8px;}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    padding-bottom:52px;
+    border-bottom:1px solid #3B443F;
+  }
+  .contact-line{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    padding:20px 0;
+    border-top:1px solid #3B443F;
+  }
+  .contact-line .k{
+    font-family:'IBM Plex Mono',ui-monospace,monospace;
+    font-size:.72rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#9A9184;
+  }
+  .contact-line .v{
+    font-family:'Newsreader',Georgia,serif;
+    font-size:1.3rem;
+    text-decoration:none;
+  }
+  a.v:hover{color:#C7A46E;}
+  .btn-brass{background:#C7A46E;color:var(--ink);}
+  .btn-brass:hover{background:var(--paper);}
+
+  .foot-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+    padding-top:28px;
+    font-family:'IBM Plex Mono',ui-monospace,monospace;
+    font-size:.75rem;
+    color:#8C8477;
+  }
+  .foot-bottom img{height:22px;filter:invert(1) brightness(1.6);opacity:.85;}
+
+  @media (max-width:860px){
+    nav{display:none;}
+    .header-inner{padding:12px 20px;}
+    .wrap{padding:0 20px;}
+    .hero-inner{grid-template-columns:1fr;gap:40px;}
+    .hero-logo{order:-1;}
+    .section-head{grid-template-columns:1fr;gap:14px;}
+    .plan-grid{grid-template-columns:1fr;}
+    .enfoque-grid{grid-template-columns:1fr;gap:40px;}
+    .contact-grid{grid-template-columns:1fr;gap:12px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--brass-deep);outline-offset:2px;border-radius:2px;}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#plan-trabajo">Saltar al contenido</a>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="CIMA SpA — inicio">
+      <img src="assets/img/logo-cima.png" alt="CIMA SpA · Administración de edificios y condominios">
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="#plan-trabajo">Plan de trabajo</a>
+      <a href="#enfoque">Enfoque</a>
+      <a href="#modelo">Modelo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <!-- CTA principal: WhatsApp -->
+    <a class="nav-cta" href="https://wa.me/56998268730?text=Hola%2C%20quisiera%20una%20cotizaci%C3%B3n%20para%20la%20administraci%C3%B3n%20de%20nuestra%20comunidad%20en%20el%20litoral%20central." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">CIMA SpA — Litoral central</span>
+      <h1>La administración de su comunidad, con nombre y apellido.</h1>
+      <p class="lede">Administramos edificios y condominios del borde costero con la cercanía de un equipo pequeño y la seriedad de una administración profesional: visita semanal en terreno, disponibilidad inmediata ante emergencias y trato directo con el comité de administración.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-solid" href="https://wa.me/56998268730?text=Hola%2C%20quisiera%20una%20cotizaci%C3%B3n%20para%20la%20administraci%C3%B3n%20de%20nuestra%20comunidad%20en%20el%20litoral%20central." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.07-1.83-.11-.42-.11-.96-.29-1.66-.59-2.92-1.26-4.82-4.19-4.97-4.39-.15-.2-1.19-1.58-1.19-3.02 0-1.44.75-2.14 1.02-2.44.27-.29.59-.37.79-.37.2 0 .39.002.56.01.18.008.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.05 1.29 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.69.8 1.98.95.29.15.48.22.55.34.07.12.07.71-.17 1.39z"/></svg>
+          Escribir por WhatsApp
+        </a>
+        <a class="btn btn-outline" href="mailto:gerencia@cimaadministraciones.cl?subject=Cotizaci%C3%B3n%20administraci%C3%B3n%20de%20comunidad">Escribir un correo</a>
+      </div>
+      <p class="hero-note">O llámenos directo: <a href="tel:+56998268730" style="color:inherit">+56 9 9826 8730</a></p>
+    </div>
+
+    <div class="hero-logo">
+      <img src="assets/img/logo-cima.png" alt="Logotipo de CIMA SpA">
+      <p class="hero-logo-tagline">Presencia semanal en el litoral central</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZONA DE SERVICIO ============ -->
+<div class="zona">
+  <div class="wrap zona-inner">
+    <span class="k">Zona de servicio</span>
+    <ul>
+      <li>Algarrobo</li>
+      <li>El Quisco</li>
+      <li>El Tabo</li>
+      <li>Isla Negra</li>
+      <li>Punta de Tralca</li>
+      <li>Quintay</li>
+      <li>Cartagena</li>
+      <li>Las Cruces</li>
+      <li>Santo Domingo</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ PLAN DE TRABAJO ============ -->
+<section id="plan-trabajo">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Plan de trabajo</span>
+      <div>
+        <h2>Un plan que cubre cada área de la administración</h2>
+        <p class="desc">Cada comunidad recibe la gestión completa: finanzas, personal, operación en terreno y cumplimiento legal, con un responsable con nombre y apellido a cargo.</p>
+      </div>
+    </div>
+    <div class="plan-grid">
+      <div class="plan-item">
+        <span class="plan-num">01</span>
+        <div>
+          <h3>Recursos humanos</h3>
+          <p>Selección, contratación y gestión de todo el personal del condominio: contratos, liquidaciones y cumplimiento normativo.</p>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-num">02</span>
+        <div>
+          <h3>Finanzas</h3>
+          <p>Elaboración y cobro de gastos comunes, conciliaciones bancarias, cierres mensuales y rendición de cuentas al comité.</p>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-num">03</span>
+        <div>
+          <h3>Operaciones</h3>
+          <p>Programas de aseo y mantención, coordinación de proveedores especializados y visitas periódicas en terreno.</p>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-num">04</span>
+        <div>
+          <h3>Adquisiciones</h3>
+          <p>Cotización y compra de materiales, equipos y repuestos necesarios para el mantenimiento de los bienes comunes.</p>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-num">05</span>
+        <div>
+          <h3>Seguridad</h3>
+          <p>Plan de emergencia, protocolos de funcionamiento, certificación de gas y ascensores, control de accesos y gestión de seguros generales y obligatorios.</p>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-num">06</span>
+        <div>
+          <h3>Aspectos legales</h3>
+          <p>Representación de la comunidad, citación a asambleas y reducción de acuerdos a escrituras públicas, conforme a la Ley 21.442 y su reglamento.</p>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-num">07</span>
+        <div>
+          <h3>Ley de copropiedad</h3>
+          <p>Actualización del registro de copropietarios y cumplimiento del reglamento de copropiedad, conforme a la Ley 21.442.</p>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-num">08</span>
+        <div>
+          <h3>Atención al copropietario</h3>
+          <p>Resolución de consultas presenciales, telefónicas y por correo, con visitas semanales programadas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENFOQUE / CREDIBILIDAD ============ -->
+<section id="enfoque" class="panel">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Por qué CIMA</span>
+      <div>
+        <h2>Un equipo pequeño, indicado para gestionar su comunidad</h2>
+      </div>
+    </div>
+    <div class="enfoque-grid">
+      <div>
+        <p>CIMA SpA nace de la experiencia de su representante legal como gerente de operaciones en una empresa constructora reconocida en la zona, donde desarrolló y fortaleció competencias en la administración de condominios, particularmente en proyectos nuevos del borde costero.</p>
+        <p>Esa experiencia se ha extendido con éxito a otros edificios y condominios. Por tratarse de una empresa de estructura acotada —una secretaria y un colaborador que se desempeña como coadministrador—, cada comunidad recibe un servicio personalizado y comprometido con sus necesidades particulares, en lugar de una gestión estandarizada.</p>
+        <p>Su representante legal es miembro del Colegio de Gestión y Administración Inmobiliaria (CGAI) y forma parte de su comité de ética, entidad que reúne a administradores y vela por la actualización permanente del gremio.</p>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <span class="label">Visita semanal</span>
+          <span class="desc-small">Presencia constante en terreno, en horarios acordados con el comité.</span>
+        </div>
+        <div class="fact">
+          <span class="label">Respuesta inmediata</span>
+          <span class="desc-small">Disponibilidad ante emergencias, fuera de las visitas programadas.</span>
+        </div>
+        <div class="fact">
+          <span class="label">Trato directo</span>
+          <span class="desc-small">Contacto permanente por WhatsApp, correo y teléfono.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODELO DE SERVICIO ============ -->
+<section id="modelo">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Modelo de servicio</span>
+      <div>
+        <h2>Un esquema de outsourcing pensado para cada comunidad</h2>
+      </div>
+    </div>
+    <div class="enfoque-grid">
+      <div>
+        <p>Además de la administración tradicional, CIMA ofrece un modelo de outsourcing que incorpora un coadministrador en terreno y un supervisor de servicios generales, con jornadas acotadas y pensadas para aprovechar de mejor forma los recursos humanos disponibles en cada condominio.</p>
+        <p>A esto se suma la presencia programada del administrador, la coordinación directa con la empresa de aseo y un sistema de comunicación con la comunidad para ordenar el manejo de los residuos domiciliarios — un esquema que se ajusta a la realidad particular de cada comunidad.</p>
+      </div>
+      <div class="callout">
+        <span class="callout-label">Honorarios</span>
+        <p>Los honorarios, tanto para la administración tradicional como para el modelo de outsourcing, se conversan y definen en conjunto con el comité de administración de cada comunidad, bajo una modalidad de cobro innovadora dentro del rubro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CONTACTO / FOOTER ============ -->
+<footer id="contacto">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Conversemos</span>
+      <div>
+        <h2>Cuéntenos de su comunidad</h2>
+        <p class="desc">Escríbanos el nombre del edificio o condominio, la comuna y cuántas unidades tiene. Respondemos con una propuesta de honorarios a la medida.</p>
+      </div>
+    </div>
+
+    <p class="contact-cta">
+      <a class="btn btn-brass" href="https://wa.me/56998268730?text=Hola%2C%20quisiera%20una%20cotizaci%C3%B3n%20para%20la%20administraci%C3%B3n%20de%20nuestra%20comunidad%20en%20el%20litoral%20central." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.07-1.83-.11-.42-.11-.96-.29-1.66-.59-2.92-1.26-4.82-4.19-4.97-4.39-.15-.2-1.19-1.58-1.19-3.02 0-1.44.75-2.14 1.02-2.44.27-.29.59-.37.79-.37.2 0 .39.002.56.01.18.008.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.05 1.29 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.69.8 1.98.95.29.15.48.22.55.34.07.12.07.71-.17 1.39z"/></svg>
+        Escribir por WhatsApp
+      </a>
+    </p>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-line">
+          <span class="k">WhatsApp / Teléfono</span>
+          <a class="v" href="https://wa.me/56998268730" target="_blank" rel="noopener">+56 9 9826 8730</a>
+        </div>
+        <div class="contact-line">
+          <span class="k">Correo</span>
+          <a class="v" href="mailto:gerencia@cimaadministraciones.cl">gerencia@cimaadministraciones.cl</a>
+        </div>
+        <div class="contact-line">
+          <span class="k">Zona de servicio</span>
+          <span class="v">Algarrobo y borde costero (litoral central)</span>
+        </div>
+      </div>
+      <div>
+        <div class="contact-line">
+          <span class="k">Representante legal</span>
+          <span class="v">Álvaro Lorca M.</span>
+        </div>
+        <div class="contact-line">
+          <span class="k">Domicilio comercial</span>
+          <span class="v">Arturo Prat 812, San Bernardo</span>
+        </div>
+        <div class="contact-line">
+          <span class="k">Atención</span>
+          <span class="v">Lunes a viernes, 9:00 a 18:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <img src="assets/img/logo-cima.png" alt="CIMA SpA">
+      <span>© 2026 CIMA SpA · Administración conforme a la Ley 21.442 de Copropiedad Inmobiliaria</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SEO local: ficha para Google y vista previa en buscadores -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "name":"CIMA SpA — Administración de Edificios y Condominios",
+  "description":"Administración profesional de edificios y condominios en Algarrobo y el litoral central: gastos comunes, contabilidad, remuneraciones, mantención, asambleas y cumplimiento de la Ley 21.442.",
+  "url":"https://cimaadministraciones.cl/",
+  "email":"gerencia@cimaadministraciones.cl",
+  "telephone":"+56998268730",
+  "image":"https://cimaadministraciones.cl/assets/img/og-cover.png",
+  "priceRange":"$$",
+  "founder":{"@type":"Person","name":"Álvaro Lorca M."},
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"Arturo Prat 812",
+    "addressLocality":"San Bernardo",
+    "addressRegion":"Región Metropolitana",
+    "addressCountry":"CL"
+  },
+  "areaServed":[
+    {"@type":"City","name":"Algarrobo"},
+    {"@type":"City","name":"El Quisco"},
+    {"@type":"City","name":"El Tabo"},
+    {"@type":"City","name":"Isla Negra"},
+    {"@type":"City","name":"Punta de Tralca"},
+    {"@type":"City","name":"Quintay"},
+    {"@type":"City","name":"Cartagena"},
+    {"@type":"City","name":"Las Cruces"},
+    {"@type":"City","name":"Santo Domingo"}
+  ],
+  "openingHoursSpecification":{
+    "@type":"OpeningHoursSpecification",
+    "dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens":"09:00","closes":"18:00"
+  }
+}
+</script>
+
+</body>
+</html>
